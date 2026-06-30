@@ -1,0 +1,16 @@
+{
+  "name": "sentiment-analysis-starter",
+  "version": "1.0.0",
+  "description": "Korean sentiment analysis web service starter project",
+  "main": "api/analyze.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "open": "start http://localhost:3000"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "openai": "^4.76.0",
+    "@supabase/supabase-js": "^2.48.1"
+  }
+}

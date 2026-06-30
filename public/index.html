@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 감성 분석기</title>
+    <meta name="description" content="사용자가 입력한 문장의 감정을 빠르게 분류하는 AI 서비스입니다.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>AI 감성 분석</h1>
+            <p>문장의 숨겨진 감정을 AI가 빠르고 정확하게 분석해 드립니다.</p>
+        </header>
+
+        <section class="analysis-section">
+            <form id="analyze-form">
+                <div class="input-group">
+                    <label for="text-input" class="sr-only">분석할 텍스트</label>
+                    <textarea 
+                        id="text-input" 
+                        placeholder="여기에 문장을 입력해보세요... (예: 오늘 정말 최고의 하루였어!)"
+                        rows="4"
+                    ></textarea>
+                </div>
+                
+                <div class="action-bar">
+                    <span id="error-message" class="error-message"></span>
+                    <button type="submit" id="submit-btn" class="btn-primary">
+                        <span class="btn-text">감성 분석하기</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="glass-card result-card">
+                <div class="result-header">
+                    <h2>분석 결과</h2>
+                    <span id="sentiment-badge" class="badge"></span>
+                </div>
+                
+                <div class="result-metrics">
+                    <div class="metric">
+                        <span class="metric-label">신뢰도</span>
+                        <div class="progress-bar">
+                            <div id="confidence-fill" class="progress-fill"></div>
+                        </div>
+                        <span id="confidence-text" class="metric-value">0%</span>
+                    </div>
+                </div>
+
+                <div class="result-reason">
+                    <h3>분석 이유</h3>
+                    <p id="reason-text">이유를 불러오는 중입니다...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
